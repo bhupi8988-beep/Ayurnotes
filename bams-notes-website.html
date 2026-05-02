@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AyurNotes — BAMS Study Material</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8621A;
+    --gold: #D4A017;
+    --deep: #1A0F00;
+    --cream: #FDF6EC;
+    --card-bg: #FFFAF3;
+    --muted: #8B7355;
+    --border: #E8D8C0;
+    --tg-blue: #229ED9;
+    --green: #2E7D32;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--deep);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--deep);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    border-bottom: 2px solid var(--saffron);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--cream);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--saffron); }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tg-btn-header {
+    background: var(--tg-blue);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .tg-btn-header:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--deep) 0%, #3D1F00 100%);
+    padding: 60px 24px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '☸';
+    position: absolute;
+    font-size: 300px;
+    color: rgba(232,98,26,0.07);
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 em {
+    color: var(--saffron);
+    font-style: normal;
+  }
+
+  .hero p {
+    color: #C4A882;
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--saffron);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: #C4A882;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── SEARCH & FILTER ── */
+  .controls {
+    padding: 28px 24px 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .search-box {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 14px 20px 14px 48px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    background: white;
+    color: var(--deep);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box input:focus { border-color: var(--saffron); }
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 7px 16px;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    border-color: var(--saffron);
+    background: var(--saffron);
+    color: white;
+  }
+
+  /* ── GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 8px 24px 60px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(26,15,0,0.12);
+  }
+
+  .card-top {
+    padding: 20px 20px 14px;
+    flex: 1;
+  }
+
+  .card-subject {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--saffron);
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--deep);
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    background: #F0E6D3;
+    color: var(--muted);
+    font-size: 0.7rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+
+  .card-bottom {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+  }
+
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .price-free {
+    color: var(--saffron);
+  }
+
+  .price sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .buy-btn {
+    background: var(--tg-blue);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .buy-btn:hover { opacity: 0.85; }
+
+  .buy-btn.free {
+    background: var(--saffron);
+  }
+
+  /* badge */
+  .badge {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* no results */
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+  }
+
+  .no-results .emoji { font-size: 3rem; margin-bottom: 12px; }
+  .no-results p { font-size: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    color: #C4A882;
+    text-align: center;
+    padding: 24px;
+    font-size: 0.8rem;
+  }
+
+  footer a { color: var(--saffron); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .hero { padding: 40px 16px 36px; }
+    .controls { padding: 20px 16px 12px; }
+    .grid { padding: 8px 16px 40px; gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Ayur<span>Notes</span></div>
+  <div class="header-right">
+    <a class="tg-btn-header" href="https://t.me/boom00789" target="_blank">
+      ✈️ Join Telegram
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>BAMS ke liye<br><em>Best Study Material</em></h1>
+  <p>Classical texts, Sanskrit shlokas, physiology notes — sab ek jagah. Telegram se instant delivery.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Notes PDFs</div></div>
+    <div class="stat"><div class="stat-num">1st Yr</div><div class="stat-label">BAMS Focused</div></div>
+    <div class="stat"><div class="stat-num">₹49</div><div class="stat-label">Starting Price</div></div>
+  </div>
+</section>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search notes... e.g. Charaka, Dhatu, Physiology">
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="ayurveda">Ayurveda</button>
+    <button class="filter-btn" data-filter="sanskrit">Sanskrit</button>
+    <button class="filter-btn" data-filter="physiology">Physiology</button>
+    <button class="filter-btn" data-filter="free">Free</button>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="grid" id="notesGrid">
+  <!-- Cards injected by JS -->
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with 🪔 by <a href="https://t.me/boom00789">AyurNotes</a> · All material is original study content · <a href="https://t.me/boom00789">Contact on Telegram</a></p>
+</footer>
+
+<script>
+const TELEGRAM = "https://t.me/boom00789";
+
+const notes = [
+  {
+    id: 1,
+    subject: "Ayurveda",
+    category: "ayurveda",
+    title: "Sapta Dhatu — Complete Notes",
+    desc: "Rasa se Shukra tak — formation, vriddhi, kshaya, sara, upadhaatu, mala. Word-to-word shloka breakdown.",
+    tags: ["Charaka", "Dhatu", "Hindi+English"],
+    price: 79,
+    hot: true
+  },
+  {
+    id: 2,
+    subject: "Ayurveda",
+    category: "ayurveda",
+    title: "Dosha Sthana — Kapha & Pitta",
+    desc: "Classical locations of Kapha & Pitta from Charaka, Sushruta, AH. Tables + Hindi meanings.",
+    tags: ["Ashtanga Hridayam", "Dosha"],
+    price: 59,
+    hot: false
+  },
+  {
+    id: 3,
+    subject: "Sanskrit",
+    category: "sanskrit",
+    title: "Shloka Dictionary — Roganutpadaniya",
+    desc: "Pada-artha (word-by-word) breakdown of all shlokas from Roganutpadaniya Adhyaya. Hindi + English.",
+    tags: ["Sanskrit", "Pada-artha", "AH"],
+    price: 99,
+    hot: true
+  },
+  {
+    id: 4,
+    subject: "Physiology",
+    category: "physiology",
+    title: "Physiology Term Dictionary",
+    desc: "200+ MBBS-level physiology terms with Hindi meanings. Perfect for BAMS dual curriculum.",
+    tags: ["Physiology", "Terms", "MBBS"],
+    price: 49,
+    hot: false
+  },
+  {
+    id: 5,
+    subject: "Ayurveda",
+    category: "ayurveda",
+    title: "Padartha Vigyan — Quick Revision",
+    desc: "Shat Padartha, Nava Dravya, Triguna, Pancha Mahabhuta — exam-ready format.",
+    tags: ["Padartha", "Philosophy", "Darshana"],
+    price: 69,
+    hot: false
+  },
+  {
+    id: 6,
+    subject: "Sanskrit",
+    category: "sanskrit",
+    title: "Ashta Sara Notes",
+    desc: "All 8 Sara types with classical references and easy Hindi explanations.",
+    tags: ["Sara", "Charaka", "Sanskrit"],
+    price: 49,
+    hot: false
+  },
+  {
+    id: 7,
+    subject: "Free",
+    category: "free",
+    title: "Sample: Rasa Dhatu Shlokas",
+    desc: "Free sample PDF — Rasa Dhatu ke 5 shlokas with full pada-artha. Dekho phir buy karo!",
+    tags: ["Free", "Sample", "Rasa Dhatu"],
+    price: 0,
+    hot: false
+  },
+  {
+    id: 8,
+    subject: "Ayurveda",
+    category: "ayurveda",
+    title: "Aashraya-Aashrayi Bhava",
+    desc: "Dosha-Dhatu relationship chart + classical shlokas with complete Hindi breakdown.",
+    tags: ["Dosha", "Dhatu", "Charaka"],
+    price: 59,
+    hot: false
+  }
+];
+
+function renderCards(list) {
+  const grid = document.getElementById('notesGrid');
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="no-results"><div class="emoji">📭</div><p>Koi notes nahi mila. Doosra search try karo.</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(n => `
+    <div class="card" data-category="${n.category}">
+      <div class="card-top">
+        <div class="card-subject">${n.subject}${n.hot ? '<span class="badge">🔥 Hot</span>' : ''}</div>
+        <div class="card-title">${n.title}</div>
+        <div class="card-desc">${n.desc}</div>
+        <div class="card-tags">${n.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="card-bottom">
+        <div class="price ${n.price === 0 ? 'price-free' : ''}">
+          ${n.price === 0 ? 'FREE' : '₹' + n.price}
+          ${n.price > 0 ? '<sub>/PDF</sub>' : ''}
+        </div>
+        <a class="buy-btn ${n.price === 0 ? 'free' : ''}" href="${TELEGRAM}" target="_blank">
+          ✈️ ${n.price === 0 ? 'Get Free' : 'Buy Now'}
+        </a>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Initial render
+renderCards(notes);
+
+// Search
+document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilters();
+  });
+});
+
+function applyFilters() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+
+  const filtered = notes.filter(n => {
+    const matchesFilter = activeFilter === 'all' || n.category === activeFilter;
+    const searchText = (n.title + n.desc + n.tags.join(' ') + n.subject).toLowerCase();
+    const matchesSearch = !query || searchText.includes(query);
+    return matchesFilter && matchesSearch;
+  });
+
+  renderCards(filtered);
+}
+</script>
+</body>
+</html>
